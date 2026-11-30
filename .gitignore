@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Log & database (jangan publikasikan data sesi/kredensial)
+*.log
+*.db
+*.db-wal
+*.db-shm
+backup_wsl_opencode/
+
+# Biner lama di root; rilis ada di releases/
+PortGuard*.exe
+
+# Lokal saja: arsip source lama, hasil scan, screenshot QA, log
+archive/
+outputs/
+portguard_*.html
+mobile_flutter/*.png
+v51_*.png
+mobile_flutter/analyze_crypto.txt
+mobile/
+portguard_v6/
+PortGuard_v5_Upgrade.spec
+
+# Build artifacts; biner rilis disimpan di releases/
+build/
+dist/
+mobile/.gradle/
+mobile/local.properties
+mobile/build/
+mobile/app/build/
+mobile_flutter/build/
+mobile_flutter/.dart_tool/
+mobile_flutter/.flutter-plugins
+mobile_flutter/.flutter-plugins-dependencies
+mobile_flutter/.packages
+mobile_flutter/.idea/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

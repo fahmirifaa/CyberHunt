@@ -1,0 +1,11 @@
+PySide6>=6.7
+requests>=2.31
+beautifulsoup4>=4.12
+dpkt>=1.9.8
+
+# Opsional untuk fitur credentialed scan (v4.0 CLI):
+# paramiko>=3.4
+# pywinrm>=0.5
+
+# Opsional untuk MITM HTTPS penuh (tidak dibundel ke .exe):
+# mitmproxy>=10.0
