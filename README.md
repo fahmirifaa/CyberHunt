@@ -25,7 +25,7 @@ memeriksa sistem milik sendiri atau sistem yang mereka berwenang uji.
 | File | Platform | Catatan |
 |---|---|---|
 | `releases/CyberHunt_v5_Upgrade.exe` | Windows | satu file, windowed, tanpa installer |
-| `releases/CyberHunt_Flutter_v2.3.apk` | Android | Flutter release, 16 tab, responsif |
+| `releases/CyberHunt_Flutter_v2.4.apk` | Android | Flutter release, 16 tab, splash + izin audit |
 
 Package ID Android tetap `com.portguard.portguard_mobile` untuk kompatibilitas
 dengan instalasi lama.
@@ -167,7 +167,7 @@ dengan pengingat.
 
 ## Build Windows `.exe`
 
-Double-click `build_exe.bat`, atau:
+Double-click `build_cyberhunt.bat`, atau:
 
 ```bat
 py -3.13 -m pip install --upgrade PySide6 pyinstaller requests beautifulsoup4 dpkt
@@ -197,7 +197,7 @@ Build harus di Windows. Binary siap pakai sudah ada di `releases/`.
 
 ### Mobile
 
-1. Install `releases/CyberHunt_Flutter_v2.3.apk`.
+1. Install `releases/CyberHunt_Flutter_v2.4.apk`.
 2. Buka aplikasi, pilih tab dari drawer/menu.
 3. Tiap tab punya tombol **Cara Pakai** untuk panduan singkat.
 4. Untuk fuzzing, isi target dengan IP/host:port/domain atau raw request.

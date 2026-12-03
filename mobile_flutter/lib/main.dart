@@ -19,6 +19,69 @@ Future<void> main() async {
   runApp(const CyberHuntApp());
 }
 
+class CyberHuntSplash extends StatefulWidget {
+  const CyberHuntSplash({super.key});
+
+  @override
+  State<CyberHuntSplash> createState() => _CyberHuntSplashState();
+}
+
+class _CyberHuntSplashState extends State<CyberHuntSplash> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  )..forward();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ease = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
+    return Scaffold(
+      backgroundColor: kBg,
+      body: Center(
+        child: FadeTransition(
+          opacity: ease,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.82, end: 1).animate(ease),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                RotationTransition(
+                  turns: Tween<double>(begin: -0.04, end: 0).animate(ease),
+                  child: Image.asset('assets/cyberhunt_logo.png', width: 112, height: 112),
+                ),
+                const SizedBox(height: 20),
+                const Text('CYBERHUNT', style: TextStyle(color: kNeon, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: 2.2)),
+                const SizedBox(height: 8),
+                const Text('Network Security Toolkit', style: TextStyle(color: kMuted, fontSize: 13)),
+                const SizedBox(height: 28),
+                SizedBox(
+                  width: 120,
+                  child: AnimatedBuilder(
+                    animation: _controller,
+                    builder: (_, __) => LinearProgressIndicator(
+                      minHeight: 3,
+                      borderRadius: BorderRadius.circular(4),
+                      backgroundColor: kCard2,
+                      color: kNeon,
+                      value: ease.value,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class CyberHuntApp extends StatefulWidget {
   const CyberHuntApp({super.key});
 
@@ -31,13 +94,21 @@ class _CyberHuntAppState extends State<CyberHuntApp> with TickerProviderStateMix
   final GlobalKey<ScaffoldState> _scaffold = GlobalKey<ScaffoldState>();
   late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat(reverse: true);
   late final AnimationController _transition = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
-  bool _gateShown = false;
+  bool _showSplash = true;
 
   @override
   void initState() {
     super.initState();
     _transition.value = 1;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showGate());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 1600));
+      if (!mounted) return;
+      setState(() => _showSplash = false);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _scaffold.currentState?.context;
+        if (ctx != null && ctx.mounted) requireAuthorization(ctx);
+      });
+    });
   }
 
   @override
@@ -74,13 +145,6 @@ class _CyberHuntAppState extends State<CyberHuntApp> with TickerProviderStateMix
 
   void _openDrawer() => _scaffold.currentState?.openDrawer();
 
-  Future<void> _showGate() async {
-    if (_gateShown || appState.authorized) return;
-    _gateShown = true;
-    final ctx = _scaffold.currentState?.context;
-    if (ctx == null || !ctx.mounted) return;
-    await requireAuthorization(ctx);
-  }
 
   void _go(int i) {
     if (i != _index) _transition.forward(from: 0);
@@ -208,9 +272,11 @@ class _CyberHuntAppState extends State<CyberHuntApp> with TickerProviderStateMix
           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: kNeon, width: 1.5)),
         ),
       ),
-      home: Scaffold(
-        key: _scaffold,
-        drawer: Drawer(
+      home: _showSplash
+          ? const CyberHuntSplash()
+          : Scaffold(
+              key: _scaffold,
+              drawer: Drawer(
           backgroundColor: kCard,
           child: SafeArea(
             child: Column(
@@ -249,7 +315,7 @@ class _CyberHuntAppState extends State<CyberHuntApp> with TickerProviderStateMix
                 ),
                 const Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('v2.3 Flutter • 16 tools • audit only on owned systems', style: TextStyle(color: kMuted, fontSize: 11)),
+                  child: Text('v2.4 Flutter • 16 tools • audit only on owned systems', style: TextStyle(color: kMuted, fontSize: 11)),
                 ),
               ],
             ),

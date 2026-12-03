@@ -1,15 +1,17 @@
 $adb = "C:\Users\Fahmirifa\AppData\Local\Android\Sdk\platform-tools\adb.exe"
-$apk = "C:\Users\Fahmirifa\Downloads\CyberHunt\releases\CyberHunt_Flutter_v2.3.apk"
+$apk = "C:\Users\Fahmirifa\Downloads\CyberHunt\releases\CyberHunt_Flutter_v2.4.apk"
+$serial = (& $adb devices | Select-String '^\S+\s+device$').Line.Split("`t")[0]
+if (-not $serial) { throw "Tidak ada device ADB terhubung." }
 
-& $adb -s emulator-5554 install -r $apk | Select-Object -Last 2
-& $adb -s emulator-5554 shell input keyevent 224
-& $adb -s emulator-5554 shell am force-stop com.portguard.portguard_mobile
-& $adb -s emulator-5554 shell am start -n com.portguard.portguard_mobile/.MainActivity | Out-Null
+& $adb -s $serial install -r $apk | Select-Object -Last 2
+& $adb -s $serial shell input keyevent 224
+& $adb -s $serial shell am force-stop com.portguard.portguard_mobile
+& $adb -s $serial shell am start -n com.portguard.portguard_mobile/.MainActivity | Out-Null
 Start-Sleep -Seconds 5
 
 function Dump {
-  & $adb -s emulator-5554 shell uiautomator dump /data/local/tmp/verify.xml | Out-Null
-  return (& $adb -s emulator-5554 shell cat /data/local/tmp/verify.xml)
+  & $adb -s $serial shell uiautomator dump /data/local/tmp/verify.xml | Out-Null
+  return (& $adb -s $serial shell cat /data/local/tmp/verify.xml)
 }
 
 $x = Dump
@@ -34,12 +36,12 @@ if ($m.Success) {
   Start-Sleep -Seconds 1
 }
 
-& $adb -s emulator-5554 shell input tap 74 137 | Out-Null
+& $adb -s $serial shell input tap 74 137 | Out-Null
 Start-Sleep -Seconds 1
 $y = Dump
 foreach ($n in @("CYBERHUNT", "Network Security Toolkit", "Crypto Lab", "Scanner", "PERLU IZIN", "IZIN AKTIF")) {
   if ($y -match [regex]::Escape($n)) { "UI_OK $n" } else { "UI_MISSING $n" }
 }
 
-& $adb -s emulator-5554 shell screencap -p /data/local/tmp/cyberhunt_final.png
-& $adb -s emulator-5554 pull /data/local/tmp/cyberhunt_final.png "C:\Users\Fahmirifa\Downloads\CyberHunt\outputs\screenshots\cyberhunt_final.png"
+& $adb -s $serial shell screencap -p /data/local/tmp/cyberhunt_final.png
+& $adb -s $serial pull /data/local/tmp/cyberhunt_final.png "C:\Users\Fahmirifa\Downloads\CyberHunt\outputs\screenshots\cyberhunt_final.png"

@@ -11,7 +11,7 @@ flutter build apk --release
 ```
 
 APK hasil: `build/app/outputs/flutter-apk/app-release.apk`. Binary rilis juga
-tersedia di `releases/CyberHunt_Flutter_v2.3.apk` pada root repository.
+tersedia di `releases/CyberHunt_Flutter_v2.4.apk` pada root repository.
 
 ## Isi
 
